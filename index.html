@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BANANDI IMMOBILIER | Maisons et biens publies</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#accueil" aria-label="BANANDI IMMOBILIER accueil">
+      <img class="brand-logo" src="assets/banandi-immobilier-logo.svg" alt="BANANDI IMMOBILIER" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#biens">Biens</a>
+      <a href="#services">Services</a>
+      <a href="#fonctionnement">Fonctionnement</a>
+      <a href="publier.html">Publier</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+
+    <a class="header-action" href="publier.html">Publier un bien</a>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow">Plateforme immobiliere</p>
+        <h1>Consultez les maisons publiees avant de debloquer les informations.</h1>
+        <p class="hero-copy">BANANDI IMMOBILIER est disponible uniquement au Congo Brazzaville. Les visiteurs peuvent voir les maisons publiees, puis debloquer les informations sensibles apres paiement.</p>
+        <div class="availability-note">Disponible uniquement au Congo Brazzaville</div>
+        <div class="hero-actions">
+          <a class="hero-whatsapp" href="https://wa.me/242050621851?text=Bonjour%20BANANDI%20IMMOBILIER%2C%20je%20veux%20des%20informations." target="_blank" rel="noopener">Message WhatsApp service client</a>
+        </div>
+
+        <form class="search-panel" id="search-form">
+          <label>
+            Type
+            <select id="type-filter">
+              <option value="all">Tous les types</option>
+              <option value="Maison">Maison</option>
+              <option value="Appartement">Appartement</option>
+              <option value="Villa">Villa</option>
+              <option value="Terrain">Terrain</option>
+              <option value="Bureau">Bureau</option>
+            </select>
+          </label>
+          <label>
+            Budget max
+            <select id="budget-filter">
+              <option value="all">Tous budgets</option>
+              <option value="90000000">90M FCFA</option>
+              <option value="150000000">150M FCFA</option>
+              <option value="250000000">250M FCFA</option>
+              <option value="500000000">500M FCFA</option>
+            </select>
+          </label>
+          <button type="submit">Rechercher</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="biens">
+      <div class="section-heading">
+        <p class="eyebrow">Maisons publiees</p>
+        <h2>Voir les biens disponibles</h2>
+        <p>Les visiteurs peuvent consulter les photos, le type de bien, la zone et le prix au Congo Brazzaville. Les informations completes seront debloquees apres paiement.</p>
+      </div>
+
+      <div class="toolbar">
+        <span id="result-count">6 biens trouves</span>
+        <button class="ghost-button" id="reset-filters" type="button">Reinitialiser</button>
+      </div>
+
+      <div class="property-grid" id="property-grid"></div>
+    </section>
+
+    <section class="split-section" id="services">
+      <div id="fonctionnement">
+        <p class="eyebrow">Fonctionnement</p>
+        <h2>Un systeme simple : voir les maisons, payer, puis recevoir les informations.</h2>
+      </div>
+      <div class="service-list">
+        <article>
+          <span>01</span>
+          <h3>Voir les annonces</h3>
+          <p>Le visiteur voit les maisons publiees avec les photos, le quartier, le prix et les caracteristiques principales.</p>
+        </article>
+        <article>
+          <span>02</span>
+          <h3>Debloquer les details</h3>
+          <p>Les informations sensibles restent verrouillees : contact du proprietaire, adresse exacte, conditions et details de visite.</p>
+        </article>
+        <article>
+          <span>03</span>
+          <h3>Payer pour acceder</h3>
+          <p>Le module de paiement sera ajoute ensuite pour donner acces aux informations completes apres validation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="estimation" id="estimation">
+      <div class="estimation-card">
+        <p class="eyebrow">Proprietaires</p>
+        <h2>Publiez votre maison sur BANANDI IMMOBILIER.</h2>
+        <p>Envoyez les informations du bien, les photos, le prix et la localisation generale. Nous preparons une annonce claire avec les details sensibles verrouilles.</p>
+        <div class="cta-actions">
+          <a href="publier.html">Publier un bien</a>
+          <a href="https://wa.me/242050621851?text=Bonjour%20BANANDI%20IMMOBILIER%2C%20je%20veux%20publier%20un%20bien." target="_blank" rel="noopener">Nous ecrire sur WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials">
+      <div class="section-heading">
+        <p class="eyebrow">Avis clients</p>
+        <h2>Une experience pensee pour les acheteurs serieux</h2>
+      </div>
+      <div class="testimonial-grid">
+        <blockquote>
+          "J'ai pu comparer les maisons avant de demander les informations completes."
+          <cite>Client acheteur, Brazzaville</cite>
+        </blockquote>
+        <blockquote>
+          "Le systeme evite les curieux et met en avant les clients vraiment interesses."
+          <cite>Proprietaire, Congo Brazzaville</cite>
+        </blockquote>
+        <blockquote>
+          "Les annonces sont claires et les informations importantes sont bien protegees."
+          <cite>Cliente, Brazzaville</cite>
+        </blockquote>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span>BANANDI IMMOBILIER</span>
+    <span>Congo Brazzaville uniquement</span>
+    <a href="https://wa.me/242050621851" target="_blank" rel="noopener">WhatsApp : +242 05 062 18 51</a>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/242050621851?text=Bonjour%20BANANDI%20IMMOBILIER%2C%20je%20veux%20des%20informations." target="_blank" rel="noopener" aria-label="Contacter BANANDI IMMOBILIER sur WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.04 4.8A10.98 10.98 0 0 0 6.5 21.25L5.2 26.1l4.95-1.28A10.98 10.98 0 1 0 16.04 4.8Zm0 2.04a8.94 8.94 0 0 1 7.58 13.7 8.93 8.93 0 0 1-12.8 2.15l-.35-.22-2.94.76.78-2.87-.24-.37A8.94 8.94 0 0 1 16.04 6.84Zm-3.28 4.62c-.2-.45-.42-.46-.62-.47h-.53c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.29s.99 2.66 1.12 2.84c.14.18 1.92 3.08 4.75 4.2 2.35.93 2.83.74 3.34.69.51-.05 1.65-.67 1.88-1.32.23-.65.23-1.2.16-1.32-.07-.11-.25-.18-.53-.32-.27-.14-1.64-.81-1.89-.9-.25-.09-.44-.14-.62.14-.18.27-.71.9-.87 1.08-.16.18-.32.2-.6.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.13-.13.27-.32.41-.48.14-.16.18-.27.27-.46.09-.18.05-.34-.02-.48-.07-.14-.61-1.5-.85-2.06Z"/>
+    </svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-service.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

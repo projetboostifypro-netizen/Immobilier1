@@ -1,0 +1,18 @@
+<svg width="320" height="96" viewBox="0 0 320 96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">BANANDI IMMOBILIER</title>
+  <desc id="desc">Logo avec symbole de maison et texte BANANDI IMMOBILIER</desc>
+  <rect width="320" height="96" rx="14" fill="#F8F5EE"/>
+  <g transform="translate(18 16)">
+    <rect x="0" y="0" width="64" height="64" rx="12" fill="#0F6B4F"/>
+    <path d="M14 33.5L32 18L50 33.5" stroke="#F8F5EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M20 31.5V48H44V31.5" stroke="#F8F5EE" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M29 48V38H35V48" stroke="#C9973F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="45" cy="19" r="5" stroke="#C9973F" stroke-width="3"/>
+    <path d="M49 23L55 29M53 27L57 23" stroke="#C9973F" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g fill="#18221D">
+    <text x="98" y="42" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="1">BANANDI</text>
+    <text x="99" y="65" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="3" fill="#0F6B4F">IMMOBILIER</text>
+  </g>
+  <path d="M98 75H246" stroke="#C9973F" stroke-width="3" stroke-linecap="round"/>
+</svg>

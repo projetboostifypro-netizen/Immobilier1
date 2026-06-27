@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publier un bien | BANANDI IMMOBILIER</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Retour a BANANDI IMMOBILIER">
+      <img class="brand-logo" src="assets/banandi-immobilier-logo.svg" alt="BANANDI IMMOBILIER" />
+    </a>
+
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html#biens">Biens</a>
+      <a href="index.html#fonctionnement">Fonctionnement</a>
+      <a href="publier.html">Publier</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+
+    <a class="header-action" href="index.html">Accueil</a>
+  </header>
+
+  <main class="publish-page">
+    <section class="publish-hero">
+      <div>
+        <p class="eyebrow">Publication proprietaire</p>
+        <h1>Publier un bien sur BANANDI IMMOBILIER.</h1>
+        <p>Remplissez les informations du bien. La demande sera d'abord envoyee a l'admin, puis validee dans le tableau de bord avant publication.</p>
+      </div>
+      <aside class="price-card">
+        <span>Tarif selectionne</span>
+        <strong id="selected-publication-price">Choisir un type</strong>
+        <p>Disponible uniquement pour les biens situes au Congo Brazzaville.</p>
+      </aside>
+    </section>
+
+    <section class="publish-layout">
+      <form class="publish-form" id="publish-form">
+        <div class="form-section-title">
+          <h2>Informations du proprietaire</h2>
+          <p>Ces informations restent privees et servent a verifier l'annonce.</p>
+        </div>
+
+        <label>
+          Nom complet
+          <input type="text" name="ownerName" placeholder="Votre nom complet" required />
+        </label>
+
+        <label>
+          Numero de telephone
+          <input type="tel" name="phone" placeholder="+242 06 000 00 00" required />
+        </label>
+
+        <div class="form-section-title">
+          <h2>Informations du bien</h2>
+          <p>Les visiteurs verront les informations publiques. L'adresse exacte pourra rester verrouillee.</p>
+        </div>
+
+        <label>
+          Titre de l'annonce
+          <input type="text" name="title" placeholder="Ex : Villa familiale a louer" required />
+        </label>
+
+        <div class="form-grid">
+          <label>
+            Type de bien
+            <select name="type" required>
+              <option value="">Choisir</option>
+              <option value="Maison">Maison - 500 FCFA</option>
+              <option value="Appartement">Appartement - 2 500 FCFA</option>
+              <option value="Bureau">Bureau - 3 000 FCFA</option>
+              <option value="Villa">Villa - 10 000 FCFA</option>
+              <option value="Terrain">Terrain - 10 000 FCFA</option>
+            </select>
+          </label>
+
+          <label>
+            Prix du bien
+            <input type="number" name="price" min="0" placeholder="Ex : 35000000" required />
+          </label>
+        </div>
+
+        <label>
+          Adresse du bien
+          <input type="text" name="address" placeholder="Quartier, avenue, commune..." required />
+        </label>
+
+        <div class="form-grid">
+          <label>
+            Nombre de pieces
+            <input type="number" name="rooms" min="0" placeholder="Ex : 4" />
+          </label>
+
+          <label>
+            Surface
+            <input type="number" name="surface" min="0" placeholder="Ex : 180 m2" />
+          </label>
+        </div>
+
+        <label>
+          Description
+          <textarea name="description" placeholder="Decrivez le bien, son etat, les commodites, les conditions..." required></textarea>
+        </label>
+
+        <label>
+          Images du bien
+          <input id="house-images" type="file" name="images" accept="image/*" multiple required />
+        </label>
+
+        <div class="upload-preview" id="upload-preview">
+          <span>Aucune image selectionnee</span>
+        </div>
+
+        <div class="payment-note">
+          <strong id="payment-amount">Montant a payer : choisissez un type de bien</strong>
+          <p>Ce montant est calcule avec les tarifs configures dans le tableau de bord admin.</p>
+        </div>
+
+        <button type="submit">Envoyer la demande a l'admin</button>
+      </form>
+
+      <aside class="publish-help">
+        <h2>Avant d'envoyer</h2>
+        <p>Verifiez que le bien est bien situe au Congo Brazzaville et que les images sont claires.</p>
+        <ul>
+          <li>Ajoutez au moins une photo de facade.</li>
+          <li>Indiquez un prix clair en FCFA.</li>
+          <li>Precisez le quartier ou la commune.</li>
+          <li>Gardez les informations sensibles pour l'acces verrouille.</li>
+        </ul>
+        <a class="support-link" href="https://wa.me/242050621851?text=Bonjour%20BANANDI%20IMMOBILIER%2C%20j'ai%20besoin%20d'aide%20pour%20publier%20un%20bien." target="_blank" rel="noopener">Aide WhatsApp : +242 05 062 18 51</a>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>BANANDI IMMOBILIER</span>
+    <span>Congo Brazzaville uniquement</span>
+    <a href="https://wa.me/242050621851" target="_blank" rel="noopener">WhatsApp : +242 05 062 18 51</a>
+  </footer>
+
+  <a class="floating-whatsapp" href="https://wa.me/242050621851?text=Bonjour%20BANANDI%20IMMOBILIER%2C%20j'ai%20besoin%20d'aide." target="_blank" rel="noopener" aria-label="Contacter BANANDI IMMOBILIER sur WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16.04 4.8A10.98 10.98 0 0 0 6.5 21.25L5.2 26.1l4.95-1.28A10.98 10.98 0 1 0 16.04 4.8Zm0 2.04a8.94 8.94 0 0 1 7.58 13.7 8.93 8.93 0 0 1-12.8 2.15l-.35-.22-2.94.76.78-2.87-.24-.37A8.94 8.94 0 0 1 16.04 6.84Zm-3.28 4.62c-.2-.45-.42-.46-.62-.47h-.53c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.29s.99 2.66 1.12 2.84c.14.18 1.92 3.08 4.75 4.2 2.35.93 2.83.74 3.34.69.51-.05 1.65-.67 1.88-1.32.23-.65.23-1.2.16-1.32-.07-.11-.25-.18-.53-.32-.27-.14-1.64-.81-1.89-.9-.25-.09-.44-.14-.62.14-.18.27-.71.9-.87 1.08-.16.18-.32.2-.6.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.13-.13.27-.32.41-.48.14-.16.18-.27.27-.46.09-.18.05-.34-.02-.48-.07-.14-.61-1.5-.85-2.06Z"/>
+    </svg>
+  </a>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="supabase-service.js"></script>
+  <script src="publier.js"></script>
+</body>
+</html>
