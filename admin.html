@@ -22,12 +22,27 @@
   </header>
 
   <main class="admin-page">
-    <section class="admin-hero">
-      <div>
-        <p class="eyebrow">Tableau de bord admin</p>
-        <h1>Valider les demandes et gerer les prix.</h1>
-        <p>Les publications envoyees par les utilisateurs arrivent ici en attente. L'admin peut valider, refuser ou supprimer une demande.</p>
+    <section class="admin-login" id="admin-login">
+      <div class="login-container">
+        <p class="eyebrow">Acces admin securise</p>
+        <h1>Entrez le code d'acces</h1>
+        <form id="admin-login-form">
+          <label>
+            Code d'acces
+            <input type="password" id="admin-code" placeholder="Code d'acces" required />
+          </label>
+          <button type="submit">Se connecter</button>
+        </form>
       </div>
+    </section>
+
+    <section class="admin-content" id="admin-content" style="display: none;">
+      <section class="admin-hero">
+        <div>
+          <p class="eyebrow">Tableau de bord admin</p>
+          <h1>Valider les demandes et gerer les prix.</h1>
+          <p>Les publications envoyees par les utilisateurs arrivent ici en attente. L'admin peut valider, refuser ou supprimer une demande.</p>
+        </div>
     </section>
 
     <section class="admin-stats" aria-label="Statistiques admin">
@@ -96,6 +111,7 @@
           <button type="submit">Enregistrer les prix</button>
         </form>
       </aside>
+    </section>
     </section>
   </main>
 

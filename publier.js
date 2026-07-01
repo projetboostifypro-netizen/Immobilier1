@@ -89,6 +89,11 @@ publishForm.addEventListener("submit", async (event) => {
   };
 
   try {
+    let imageUrls = [];
+    if (imageInput.files.length && window.BanandiDB.uploadImages) {
+      imageUrls = await window.BanandiDB.uploadImages(imageInput.files);
+    }
+    request.imageUrls = imageUrls;
     await window.BanandiDB.createRequest(request);
     alert(`Votre demande a ete envoyee a l'admin. Montant de publication : ${formatPrice(publicationPrice)}.`);
     publishForm.reset();

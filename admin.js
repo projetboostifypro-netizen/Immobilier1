@@ -1,3 +1,43 @@
+// Admin authentication
+const ADMIN_CODE = "BANANDI1832008";
+const ADMIN_SESSION_KEY = "banandi_admin_session";
+
+function checkAdminAuth() {
+  const session = localStorage.getItem(ADMIN_SESSION_KEY);
+  return session === ADMIN_CODE;
+}
+
+function showAdminContent() {
+  document.getElementById("admin-login").style.display = "none";
+  document.getElementById("admin-content").style.display = "block";
+}
+
+function hideAdminContent() {
+  document.getElementById("admin-login").style.display = "block";
+  document.getElementById("admin-content").style.display = "none";
+}
+
+// Initialize authentication on page load
+if (checkAdminAuth()) {
+  showAdminContent();
+} else {
+  hideAdminContent();
+  const loginForm = document.getElementById("admin-login-form");
+  if (loginForm) {
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = document.getElementById("admin-code").value;
+      if (code === ADMIN_CODE) {
+        localStorage.setItem(ADMIN_SESSION_KEY, ADMIN_CODE);
+        showAdminContent();
+      } else {
+        alert("Code d'acces incorrect");
+        document.getElementById("admin-code").value = "";
+      }
+    });
+  }
+}
+
 const requestsContainer = document.getElementById("admin-requests");
 const statusFilter = document.getElementById("status-filter");
 const priceSettingsForm = document.getElementById("price-settings-form");

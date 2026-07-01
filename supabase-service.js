@@ -136,6 +136,34 @@
     return data.map(mapRequestFromSupabase);
   }
 
+  async function uploadImages(files) {
+    if (!files?.length) return [];
+    if (!client) return [];
+
+    const bucket = "publication_images";
+    const folder = `publication_images/${Date.now()}`;
+    const promises = [...files].map(async (file) => {
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const filePath = `${folder}/${safeName}`;
+
+      const { error: uploadError } = await client.storage
+        .from(bucket)
+        .upload(filePath, file, { cacheControl: "3600", upsert: false });
+
+      if (uploadError) {
+        throw uploadError;
+      }
+
+      const { data, error: urlError } = client.storage.from(bucket).getPublicUrl(filePath);
+      if (urlError) {
+        throw urlError;
+      }
+      return data.publicUrl;
+    });
+
+    return Promise.all(promises);
+  }
+
   async function createRequest(request) {
     if (!client) {
       const requests = JSON.parse(localStorage.getItem(REQUESTS_KEY) || "[]");
@@ -198,6 +226,7 @@
     saveSettings,
     getRequests,
     createRequest,
+    uploadImages,
     updateRequestStatus,
     deleteRequest
   };

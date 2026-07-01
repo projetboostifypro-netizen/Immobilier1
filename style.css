@@ -36,11 +36,11 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  padding: 18px clamp(18px, 4vw, 54px);
-  background: rgba(245, 242, 236, 0.9);
-  border-bottom: 1px solid rgba(222, 216, 205, 0.8);
-  backdrop-filter: blur(18px);
+  gap: 16px;
+  padding: 10px clamp(10px, 3vw, 24px);
+  background: transparent;
+  border-bottom: none;
+  backdrop-filter: blur(12px);
 }
 
 .brand,
@@ -56,7 +56,7 @@ a {
 
 .brand-logo {
   display: block;
-  width: 210px;
+  width: 120px;
   height: auto;
 }
 
@@ -75,7 +75,7 @@ a {
 .header-action {
   color: #fff;
   background: var(--accent);
-  padding: 12px 18px;
+  padding: 10px 14px;
   border-radius: 8px;
 }
 
@@ -879,6 +879,66 @@ cite {
   color: var(--muted);
   background: #f8f5ee;
   font-weight: 800;
+}
+
+.admin-login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(15, 107, 79, 0.1), rgba(201, 151, 63, 0.08)),
+    var(--bg);
+}
+
+.login-container {
+  display: grid;
+  gap: 28px;
+  width: min(420px, calc(100% - 32px));
+  padding: 40px;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.login-container h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1.1;
+}
+
+.login-container form {
+  display: grid;
+  gap: 16px;
+}
+
+.login-container label {
+  display: grid;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.login-container input {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.login-container button {
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 900;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.login-container button:hover {
+  background: var(--accent-strong);
 }
 
 @media (max-width: 980px) {

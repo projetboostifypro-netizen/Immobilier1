@@ -96,6 +96,7 @@ function renderProperties(items) {
       } else {
         favorites.add(property.title);
       }
+      saveFavorites();
       renderProperties(getFilteredProperties());
     });
 
@@ -109,9 +110,6 @@ function renderProperties(items) {
 
     const title = document.createElement("h3");
     title.textContent = property.title;
-
-    const location = document.createElement("p");
-    location.textContent = property.location;
 
     const meta = document.createElement("div");
     meta.className = "property-meta";
@@ -132,7 +130,7 @@ function renderProperties(items) {
     const lockedTitle = document.createElement("strong");
     lockedTitle.textContent = "Informations verrouillees";
     const lockedDescription = document.createElement("p");
-    lockedDescription.textContent = property.lockedInfo;
+    lockedDescription.textContent = "Contact du proprietaire, adresse exacte et details de visite";
     lockedText.append(lockedTitle, lockedDescription);
     locked.append(lockIcon, lockedText);
 
@@ -144,11 +142,31 @@ function renderProperties(items) {
       alert(`Le systeme de paiement sera ajoute ensuite. Montant de deblocage : ${formatPrice(getSettings().unlockPrice)}.`);
     });
 
-    content.append(price, title, location, meta, locked, unlockButton);
+    content.append(price, title, meta, locked, unlockButton);
 
     card.append(image, content);
     grid.appendChild(card);
   });
+}
+
+function loadFavorites() {
+  try {
+    const raw = localStorage.getItem('banandiFavorites');
+    if (raw) {
+      const arr = JSON.parse(raw);
+      arr.forEach((t) => favorites.add(t));
+    }
+  } catch (e) {
+    console.error('Failed to load favorites', e);
+  }
+}
+
+function saveFavorites() {
+  try {
+    localStorage.setItem('banandiFavorites', JSON.stringify([...favorites]));
+  } catch (e) {
+    console.error('Failed to save favorites', e);
+  }
 }
 
 function getFilteredProperties() {
@@ -179,5 +197,7 @@ async function loadProperties() {
   renderProperties(getFilteredProperties());
 }
 
+// Load persisted favorites first so UI renders with correct state
+loadFavorites();
 renderProperties([]);
 loadProperties();

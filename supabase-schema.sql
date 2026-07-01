@@ -2,6 +2,12 @@
 -- A executer dans Supabase SQL Editor.
 -- Version prototype : le tableau de bord admin est accessible cote frontend.
 -- Avant production, ajoute une vraie authentification admin et durcis les policies.
+--
+-- ADMIN ACCESS:
+-- - Code d'acces frontend : BANANDI1832008
+-- - Ce code est verifie dans admin.js (frontend prototype)
+-- - En production, remplace par une authentification Supabase JWT
+-- - Limiter l'acces aux policies basees sur auth.uid() et un role admin
 
 create table if not exists public.publication_requests (
   id uuid primary key default gen_random_uuid(),
@@ -74,6 +80,37 @@ on conflict (id) do nothing;
 
 alter table public.publication_requests enable row level security;
 alter table public.platform_settings enable row level security;
+
+-- Table to store visitor favorites (prototype). Without auth this uses a simple visitor token.
+create table if not exists public.favorites (
+  id uuid primary key default gen_random_uuid(),
+  request_id uuid not null references public.publication_requests(id) on delete cascade,
+  visitor_token text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.favorites enable row level security;
+
+drop policy if exists "Prototype read favorites" on public.favorites;
+create policy "Prototype read favorites"
+on public.favorites
+for select
+to anon, authenticated
+using (true);
+
+drop policy if exists "Prototype create favorites" on public.favorites;
+create policy "Prototype create favorites"
+on public.favorites
+for insert
+to anon, authenticated
+with check (true);
+
+drop policy if exists "Prototype delete favorites" on public.favorites;
+create policy "Prototype delete favorites"
+on public.favorites
+for delete
+to anon, authenticated
+using (true);
 
 -- Prototype policies.
 -- Elles permettent au site statique de fonctionner avec la cle anon.
